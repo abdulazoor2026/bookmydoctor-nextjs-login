@@ -1,49 +1,59 @@
-export default function Footer() {
-  return (
-    <footer className="bg-blue-950 text-white mt-20">
+export default function Footer(){
 
-      <div className="max-w-7xl mx-auto flex justify-between py-16 px-10">
+return(
 
-        <div className="space-y-3 text-lg">
+<footer className="bg-blue-950 text-white px-20 py-10 flex justify-between">
 
-          <p>+94 70 3 788 377</p>
 
-          <p>info@bookmydoctor.com</p>
+<div>
 
-          <p>ABC Hospital, No 110, Main Street</p>
+<p>
++94 70 3 788 377
+</p>
 
-          <p>Maruthamunai, Ampara, Sri Lanka.</p>
+<p>
+info@bookmydoctor.com
+</p>
 
-        </div>
+<p>
+ABC Hospital, No:110, Main street,
+<br/>
+Maruthamunai., Ampara, Sri Lanka.
+</p>
 
-        <div>
 
-          <h2 className="font-bold mb-4">
-            Other
-          </h2>
+</div>
 
-          <div className="space-y-2">
 
-            <p>Terms and Conditions</p>
 
-            <p>FAQ</p>
+<div>
 
-            <p>Feedback</p>
+<h3 className="font-bold mb-5">
+Other
+</h3>
 
-            <p>Privacy Policy</p>
+<p>
+Terms and Conditions
+</p>
 
-          </div>
+<p>
+FAQ
+</p>
 
-        </div>
+<p>
+Feedback
+</p>
 
-      </div>
+<p>
+Privacy Policy
+</p>
 
-      <hr />
 
-      <p className="text-center py-5">
-        © All Rights Reserved
-      </p>
+</div>
 
-    </footer>
-  );
+
+</footer>
+
+)
+
 }

@@ -1,8 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 
 export default function LoginCard() {
+
+  const router = useRouter();
 
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -29,6 +32,13 @@ export default function LoginCard() {
       setSuccess(true);
       setMessage("✅ Login Successful!");
 
+
+      // Go to dashboard after successful login
+      setTimeout(() => {
+        router.push("/dashboard");
+      }, 800);
+
+
     } else {
 
       setSuccess(false);
@@ -49,17 +59,15 @@ export default function LoginCard() {
       </h1>
 
 
-
-      <form 
-      onSubmit={handleLogin}
-      className="space-y-6"
+      <form
+        onSubmit={handleLogin}
+        className="space-y-6"
       >
-
 
 
         <div>
 
-          <label className="block mb-2">
+          <label className="block mb-2 font-medium">
             Username
           </label>
 
@@ -76,6 +84,8 @@ export default function LoginCard() {
 
             placeholder="Enter username"
 
+            required
+
           />
 
         </div>
@@ -85,7 +95,7 @@ export default function LoginCard() {
 
         <div>
 
-          <label className="block mb-2">
+          <label className="block mb-2 font-medium">
             Password
           </label>
 
@@ -102,6 +112,8 @@ export default function LoginCard() {
 
             placeholder="Enter password"
 
+            required
+
           />
 
         </div>
@@ -111,9 +123,9 @@ export default function LoginCard() {
 
         <button
 
-        type="submit"
+          type="submit"
 
-        className="w-full bg-blue-900 text-white rounded-full py-3 hover:bg-blue-800"
+          className="w-full bg-blue-900 text-white rounded-full py-3 hover:bg-blue-800 transition"
 
         >
 
@@ -127,15 +139,16 @@ export default function LoginCard() {
 
 
 
+
       {
         message && (
 
           <div
-          className={`text-center mt-6 font-bold ${
-            success 
-            ? "text-green-600" 
-            : "text-red-600"
-          }`}
+            className={`text-center mt-6 font-bold ${
+              success
+              ? "text-green-600"
+              : "text-red-600"
+            }`}
           >
 
             {message}
@@ -159,4 +172,5 @@ export default function LoginCard() {
     </div>
 
   );
+
 }
